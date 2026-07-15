@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KONGO Beauty Salon | Маркетингова Стратегія масштабування</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #060d0a;
+      --bg-secondary: #0c1a14;
+      --bg-card: rgba(12, 26, 20, 0.7);
+      --accent-gold: #d4af37;
+      --accent-gold-rgb: 212, 175, 55;
+      --accent-emerald: #1b4d3e;
+      --text-primary: #ffffff;
+      --text-secondary: #9db2a7;
+      --border-color: rgba(214, 175, 55, 0.15);
+      --border-glow: rgba(214, 175, 55, 0.3);
+      --shadow-gold: 0 8px 32px 0 rgba(212, 175, 55, 0.08);
+      --transition-speed: 0.3s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .accent-font {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* Ambient background glow */
+    .ambient-glow {
+      position: fixed;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(27, 77, 62, 0.15) 0%, rgba(6, 13, 10, 0) 70%);
+      top: -20vw;
+      right: -10vw;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .ambient-glow-2 {
+      position: fixed;
+      width: 50vw;
+      height: 50vw;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.04) 0%, rgba(6, 13, 10, 0) 70%);
+      bottom: -10vw;
+      left: -10vw;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Header Styling */
+    header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(6, 13, 10, 0.8);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--accent-gold), #aa8410);
+      color: var(--bg-primary);
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .logo-text h1 {
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background: linear-gradient(to right, var(--text-primary), var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-text span {
+      font-size: 10px;
+      color: var(--text-secondary);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: block;
+      margin-top: -2px;
+    }
+
+    .meta-info {
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: rgba(212, 175, 55, 0.05);
+      border: 1px solid var(--border-color);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* Presentation Wrapper */
+    .presentation-container {
+      flex: 1;
+      max-width: 1300px;
+      margin: 30px auto;
+      width: 100%;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .slide {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 45px;
+      min-height: 680px;
+      box-shadow: var(--shadow-gold);
+      backdrop-filter: blur(16px);
+      display: none;
+      animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Slide Content Elements */
+    .slide-header {
+      margin-bottom: 30px;
+      border-left: 4px solid var(--accent-gold);
+      padding-left: 20px;
+    }
+
+    .slide-badge {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .slide-title {
+      font-size: 32px;
+      color: var(--text-primary);
+    }
+
+    .slide-body {
+      flex: 1;
+      margin-bottom: 30px;
+    }
+
+    /* Introduction Slide Special Styling */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .intro-left h2 {
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    .intro-left h2 span {
+      background: linear-gradient(135deg, var(--accent-gold), #aa8410);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .intro-left p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 35px;
+    }
+
+    .intro-right {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .concept-card {
+      background: rgba(27, 77, 62, 0.25);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+
+    .concept-card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(135deg, var(--accent-gold), transparent 60%);
+      border-radius: 14px;
+      z-index: -1;
+    }
+
+    .concept-card h3 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: var(--accent-gold);
+    }
+
+    .concept-list-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .concept-list-item span.bullet {
+      color: var(--accent-gold);
+      font-weight: bold;
+    }
+
+    /* Grid layouts for metrics and comparisons */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* Cards */
+    .feature-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all var(--transition-speed);
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-3px);
+      background: rgba(212, 175, 55, 0.02);
+    }
+
+    .feature-card h3 {
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .card-list {
+      list-style: none;
+      margin-top: 15px;
+      font-size: 13px;
+    }
+
+    .card-list li {
+      margin-bottom: 8px;
+      padding-left: 18px;
+      position: relative;
+      color: var(--text-secondary);
+    }
+
+    .card-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent-gold);
+      font-weight: bold;
+    }
+
+    /* Problem-Solution Format styling */
+    .audit-item {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .audit-header {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 14px 20px;
+      font-weight: 600;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .audit-body {
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .problem-box {
+      border-left: 3px solid #ff4a4a;
+      padding-left: 12px;
+    }
+
+    .problem-box h4 {
+      color: #ff4a4a;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .solution-box {
+      border-left: 3px solid #4aff7d;
+      padding-left: 12px;
+    }
+
+    .solution-box h4 {
+      color: #4aff7d;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    /* Competitors layout */
+    .comp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .comp-link {
+      color: var(--accent-gold);
+      font-size: 12px;
+      text-decoration: none;
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: all var(--transition-speed);
+    }
+
+    .comp-link:hover {
+      background: var(--accent-gold);
+      color: var(--bg-primary);
+    }
+
+    .badge-pmu {
+      font-size: 10px;
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--accent-gold);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    /* Tabs Styling */
+    .tabs-container {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all var(--transition-speed);
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      color: var(--bg-primary);
+      background: var(--accent-gold);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+    }
+
+    /* Interactive Ads Hypotheses View */
+    .hyp-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 15px;
+    }
+
+    .hyp-card {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      transition: all var(--transition-speed);
+    }
+
+    .hyp-card.active-hyp {
+      border-color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.03);
+    }
+
+    .hyp-angle {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      align-self: flex-start;
+    }
+
+    .angle-pain { background: rgba(255, 74, 74, 0.1); color: #ff4a4a; }
+    .angle-aesthetic { background: rgba(74, 150, 255, 0.1); color: #4a96ff; }
+    .angle-speed { background: rgba(74, 255, 125, 0.1); color: #4aff7d; }
+    .angle-offer { background: rgba(255, 185, 74, 0.1); color: #ffb94a; }
+    .angle-trust { background: rgba(212, 175, 55, 0.15); color: var(--accent-gold); }
+
+    .hyp-card h4 {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .hyp-card p {
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .hyp-meta {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 8px;
+      font-style: italic;
+      color: #90a498;
+    }
+
+    /* 30-Day Interactive Calendar Styling */
+    .calendar-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+      height: 480px;
+    }
+
+    .calendar-sidebar {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .calendar-details-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+    }
+
+    .cal-day-num {
+      font-size: 24px;
+      color: var(--accent-gold);
+      font-weight: 800;
+    }
+
+    .cal-badge {
+      font-size: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    .cal-topic {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 8px;
+    }
+
+    .cal-section-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cal-section-content {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .cal-link-btn {
+      background: linear-gradient(135deg, var(--accent-gold), #aa8410);
+      color: var(--bg-primary);
+      text-decoration: none;
+      text-align: center;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all var(--transition-speed);
+      box-shadow: 0 4px 10px rgba(212, 175, 55, 0.15);
+    }
+
+    .cal-link-btn:hover {
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 8px;
+      height: 100%;
+    }
+
+    .cal-cell {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px;
+      cursor: pointer;
+      transition: all var(--transition-speed);
+    }
+
+    .cal-cell:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+
+    .cal-cell.active-cell {
+      background: rgba(212, 175, 55, 0.08);
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+    }
+
+    .cal-cell-num {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .cal-cell-label {
+      font-size: 9px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Roadmap Timeline */
+    .roadmap-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      position: relative;
+    }
+
+    .roadmap-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 30px;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .roadmap-item::before {
+      content: '';
+      position: absolute;
+      left: 195px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .roadmap-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .roadmap-phase {
+      font-size: 13px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--accent-gold);
+    }
+
+    .roadmap-weeks {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .roadmap-right {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .roadmap-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .roadmap-tasks {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .roadmap-tasks li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .roadmap-tasks li::before {
+      content: '⬦';
+      position: absolute;
+      left: 0;
+      color: var(--accent-gold);
+      font-weight: bold;
+    }
+
+    /* Controls Styling */
+    .controls-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding: 0 10px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--transition-speed);
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--accent-gold);
+      color: var(--bg-primary);
+      border-color: var(--accent-gold);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all var(--transition-speed);
+    }
+
+    .dot.active {
+      background: var(--accent-gold);
+      width: 24px;
+      border-radius: 4px;
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+    }
+
+    /* Client-facing AI Slide Styling */
+    .ai-price-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+      height: 100%;
+    }
+
+    .ai-price-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ai-concept-box {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .ai-concept-box strong {
+      color: var(--accent-gold);
+    }
+
+    .ai-packages-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .ai-pkg-card {
+      background: rgba(212, 175, 55, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all var(--transition-speed);
+    }
+
+    .ai-pkg-card:hover {
+      border-color: var(--border-glow);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .ai-pkg-info h4 {
+      font-size: 16px;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .ai-pkg-info p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .ai-pkg-price {
+      text-align: right;
+    }
+
+    .ai-price-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent-gold);
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .ai-price-sub {
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    /* Outro Slide Styling */
+    .outro-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 480px;
+      gap: 20px;
+    }
+
+    .outro-logo {
+      font-size: 64px;
+      background: linear-gradient(135deg, var(--accent-gold), #aa8410);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .outro-title {
+      font-size: 40px;
+      color: var(--text-primary);
+    }
+
+    .outro-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    .outro-cta {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent-gold), #aa8410);
+      color: var(--bg-primary);
+      text-decoration: none;
+      padding: 14px 35px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+      transition: all var(--transition-speed);
+      margin-top: 15px;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .outro-cta:hover {
+      box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-badge">K</div>
+      <div class="logo-text">
+        <h1>KONGO</h1>
+        <span>Beauty Salon & Barber</span>
+      </div>
+    </div>
+    <div class="meta-info">Маркетингова Стратегія масштабування</div>
+  </header>
+
+  <!-- Presentation Main Area -->
+  <div class="presentation-container">
+
+    <!-- Slide 1: Introduction -->
+    <div class="slide active" id="slide-1">
+      <div class="slide-body">
+        <div class="intro-grid">
+          <div class="intro-left">
+            <span class="slide-badge">Вступ</span>
+            <h2>Стратегія просування салону краси <span>KONGO</span></h2>
+            <p>План дій з виходу на стабільний потік клієнтів у Глівіце, підвищення LTV (життєвого циклу клієнта) та відбудови від локальних конкурентів за допомогою комплексного підходу та автоматизації.</p>
+            <p style="font-size: 13px; font-style: italic; margin-top: -15px;">Розроблено: Артем Гунчанський (CMO & Business Architect)</p>
+          </div>
+          <div class="intro-right">
+            <div class="concept-card">
+              <h3>Ключові вектори розвитку</h3>
+              <div class="concept-list-item">
+                <span class="bullet">✦</span>
+                <p><strong>Багатопрофільність:</strong> Рівноцінний паралельний розвиток 5 ключових напрямків.</p>
+              </div>
+              <div class="concept-list-item">
+                <span class="bullet">✦</span>
+                <p><strong>Сервісні УСП:</strong> Запуск комбо-послуг у 4 руки та залізобетонна 7-денна гарантія.</p>
+              </div>
+              <div class="concept-list-item">
+                <span class="bullet">✦</span>
+                <p><strong>Retention:</strong> Впровадження підписок на б'юті-процедури для стабілізації каси.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Step 1 (Product Matrix) -->
+    <div class="slide" id="slide-2">
+      <div class="slide-header">
+        <span class="slide-badge">Крок 1</span>
+        <h2 class="slide-title">Багатопрофільна продуктова матриця</h2>
+      </div>
+      <div class="slide-body">
+        <div class="tabs-container" id="prod-tabs">
+          <button class="tab-btn active" onclick="switchProduct(0)">💅 Манікюр</button>
+          <button class="tab-btn" onclick="switchProduct(1)">👣 Педикюр</button>
+          <button class="tab-btn" onclick="switchProduct(2)">👁️ Вії та Брови</button>
+          <button class="tab-btn" onclick="switchProduct(3)">👄 Перманент</button>
+          <button class="tab-btn" onclick="switchProduct(4)">💈 Барбер</button>
+        </div>
+
+        <div class="grid-3" id="prod-grid" style="margin-top: 15px;">
+          <!-- Content populated via JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Step 2 (Packaging Audit) -->
+    <div class="slide" id="slide-3">
+      <div class="slide-header">
+        <span class="slide-badge">Крок 2</span>
+        <h2 class="slide-title">Аудит пакування та точок контакту</h2>
+      </div>
+      <div class="slide-body" style="overflow-y: auto; max-height: 480px; padding-right: 5px;">
+        <div class="audit-item">
+          <div class="audit-header">
+            <span>📱 INSTAGRAM (@kongo.gliwice)</span>
+            <span style="color: var(--accent-gold);">Пріоритет: Високий</span>
+          </div>
+          <div class="audit-body">
+            <div class="problem-box">
+              <h4>Проблема</h4>
+              <p>Сліпа шапка профілю (Bio) без чіткого УТП. Немає згадки про нових майстрів та напрямки (вії, перманент, барбер). Візуальний хаос у стрічці та відсутність структурованих хайлайтсів.</p>
+            </div>
+            <div class="solution-box">
+              <h4>Рішення тут і зараз</h4>
+              <p>Змінити Bio: додати перелік зон та 7-денну гарантію. Створити закріплені Highlights: [BARBER], [PERMANENT], [PAZNOKCIE], [RZĘSY/BRWI], [OPINIE]. Впровадити правило візуального зонування стрічки на 3 стовпчики (лівий стовпчик — суто барбер-зона для чоловіків).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="audit-item">
+          <div class="audit-header">
+            <span>📅 BOOKSY (kongo.booksy.com)</span>
+            <span style="color: var(--accent-gold);">Пріоритет: Критичний</span>
+          </div>
+          <div class="audit-body">
+            <div class="problem-box">
+              <h4>Проблема</h4>
+              <p>Довгий неструктурований список послуг. Клієнту важко орієнтуватися. Картки послуг сухі, не містять фото робіт та описів цінності процесу.</p>
+            </div>
+            <div class="solution-box">
+              <h4>Рішення тут і зараз</h4>
+              <p>Створити розділи на самому верху меню: [HIT: Pakiety Express], [STREFA MĘSKA / BARBER], [MAKIJAŻ PERMANENTNY]. Додати опис цінностей (безпека, кава, гарантія) та завантажити реальні фото робіт безпосередньо в кожну послугу.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="audit-item">
+          <div class="audit-header">
+            <span>📍 GOOGLE MAPS (KONGO beauty salon, Gliwice)</span>
+            <span style="color: var(--accent-gold);">Пріоритет: Високий</span>
+          </div>
+          <div class="audit-body">
+            <div class="problem-box">
+              <h4>Проблема</h4>
+              <p>Відсутність локальної SEO-оптимізації назви та опису. Салон не ранжується за запитами "barber Gliwice" чи "makijaż permanentny Gliwice". Відгуки лишаються без відповідей.</p>
+            </div>
+            <div class="solution-box">
+              <h4>Рішення тут і зараз</h4>
+              <p>Змінити назву на: <i>«KONGO beauty salon & Barber | Manicure, Rzęsy, Permanentny Gliwice»</i>. Вписати ключові запити в опис та відповідати на всі відгуки з інтеграцією ключів для алгоритму Google Maps.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Step 3 (Competitive Analysis) -->
+    <div class="slide" id="slide-4">
+      <div class="slide-header">
+        <span class="slide-badge">Крок 3</span>
+        <h2 class="slide-title">Конкурентне позиціонування та відбудова</h2>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="feature-card">
+            <div class="comp-header">
+              <h3>Sick Boy Barbershop</h3>
+              <a href="https://booksy.com/pl-pl/84478_sick-boy-barbershop_barber-shop_13495_gliwice" target="_blank" class="comp-link">Booksy</a>
+            </div>
+            <span class="badge-pmu">Чоловічий лідер (5.0 / 1900 відгуків)</span>
+            <p>Мають міцну чоловічу атмосферу та лояльну базу чоловіків.</p>
+            <ul class="card-list">
+              <li><strong>Дірка:</strong> Немає жіночої зони та крос-сейл сімейних пропозицій.</li>
+              <li><strong>Відбудова Kongo:</strong> Пропонуємо сімейні візити: дружина на манікюр, чоловік одночасно до барбера.</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="comp-header">
+              <h3>PRISMA Salon Urody</h3>
+              <a href="https://booksy.com/pl-pl/12180_prisma-salon-urody_kosmetyczny_13495_gliwice" target="_blank" class="comp-link">Booksy</a>
+            </div>
+            <span class="badge-pmu">Жіночий салон повного циклу</span>
+            <p>Охоплюють класичні послуги, але мають стерильне нудне пакування.</p>
+            <ul class="card-list">
+              <li><strong>Дірка:</strong> Відсутній барбер, немає послуг в 4 руки, сухий Instagram.</li>
+              <li><strong>Відбудова Kongo:</strong> Впроваджуємо комбо-послуги "Nails+Lashes" за 90 хвилин та живий емоційний контент.</li>
+            </ul>
+          </div>
+
+          <div class="feature-card">
+            <div class="comp-header">
+              <h3>Avenue Estetic</h3>
+              <a href="https://booksy.com/pl-pl/95015_avenue-estetic-klinika-kosmetologii_kosmetyczny_13495_gliwice" target="_blank" class="comp-link">Booksy</a>
+            </div>
+            <span class="badge-pmu">Преміум косметологічна клініка</span>
+            <p>Високий середній чек, але низька частота візитів.</p>
+            <ul class="card-list">
+              <li><strong>Дірка:</strong> Високий поріг входу, немає базових легких щоденних послуг.</li>
+              <li><strong>Відбудова Kongo:</strong> Діємо як легкий б’юті-хаб з високою частотою, прогріваючи базу до перманенту.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Step 5 (Targeted Ads Hypotheses) -->
+    <div class="slide" id="slide-5">
+      <div class="slide-header">
+        <span class="slide-badge">Крок 5</span>
+        <h2 class="slide-title">25 Рекламних Гіпотез (Meta Ads)</h2>
+      </div>
+      <div class="slide-body">
+        <div class="tabs-container" id="ad-tabs">
+          <button class="tab-btn active" onclick="switchAdVertical(0)">💅 Манікюр</button>
+          <button class="tab-btn" onclick="switchAdVertical(1)">👣 Педикюр</button>
+          <button class="tab-btn" onclick="switchAdVertical(2)">👁️ Вії/Брови</button>
+          <button class="tab-btn" onclick="switchAdVertical(3)">👄 Перманент</button>
+          <button class="tab-btn" onclick="switchAdVertical(4)">💈 Барбер</button>
+        </div>
+
+        <div class="hyp-grid" id="hyp-grid">
+          <!-- Content populated via JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6: Step 6 (30-Day Content Calendar) -->
+    <div class="slide" id="slide-6">
+      <div class="slide-header">
+        <span class="slide-badge">Крок 6</span>
+        <h2 class="slide-title">Інтерактивний контент-календар на 30 днів</h2>
+      </div>
+      <div class="slide-body">
+        <div class="calendar-layout">
+          <div class="calendar-sidebar" id="calendar-sidebar">
+            <!-- Populated via JS -->
+          </div>
+          <div class="calendar-grid" id="calendar-grid">
+            <!-- Grid generated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7: Step 7 (Roadmap) -->
+    <div class="slide" id="slide-7">
+      <div class="slide-header">
+        <span class="slide-badge">Крок 7</span>
+        <h2 class="slide-title">Стратегічна дорожня карта впровадження</h2>
+      </div>
+      <div class="slide-body">
+        <div class="roadmap-timeline">
+          <div class="roadmap-item">
+            <div class="roadmap-left">
+              <span class="roadmap-phase">Фаза 1: Фундамент</span>
+              <span class="roadmap-weeks">Тижні 1–3</span>
+            </div>
+            <div class="roadmap-right">
+              <span class="roadmap-title">Оптимізація та підготовка зон</span>
+              <ul class="roadmap-tasks">
+                <li>Реструктуризація послуг на Booksy</li>
+                <li>SEO-налаштування Google Maps</li>
+                <li>Оновлення шапки профілю Instagram</li>
+                <li>Підготовка чоловічої зони для барбера</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <div class="roadmap-left">
+              <span class="roadmap-phase">Фаза 2: Запуск</span>
+              <span class="roadmap-weeks">Тижні 4–6</span>
+            </div>
+            <div class="roadmap-right">
+              <span class="roadmap-title">Трафік та контент-старт</span>
+              <ul class="roadmap-tasks">
+                <li>Старт 30-денного контент-плану</li>
+                <li>Запуск рекламних кампаній Meta Ads</li>
+                <li>Впровадження крос-сейлу "Приведи чоловіка"</li>
+                <li>Зйомка перших 10 Reels за схемами</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="roadmap-item">
+            <div class="roadmap-left">
+              <span class="roadmap-phase">Фаза 3: Систематизація</span>
+              <span class="roadmap-weeks">Тижні 7–12</span>
+            </div>
+            <div class="roadmap-right">
+              <span class="roadmap-title">Автоматизація та Retention-клуб</span>
+              <ul class="roadmap-tasks">
+                <li>Запуск ШІ-агентів у Direct / WhatsApp</li>
+                <li>Впровадження абонементів Kongo Club</li>
+                <li>Реактивація клієнтів (LTV-Reactivation)</li>
+                <li>Аналіз показників окупності (ROAS)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8: AI & Automation scaling (Client-facing) -->
+    <div class="slide" id="slide-8">
+      <div class="slide-header">
+        <span class="slide-badge">ШІ-Масштабування</span>
+        <h2 class="slide-title">Автоматизація рутини та клієнтський прайс</h2>
+      </div>
+      <div class="slide-body">
+        <div class="ai-price-grid">
+          <div class="ai-price-left">
+            <div class="ai-concept-box">
+              <p>Впровадження штучного інтелекту допомагає Kongo Gliwice зняти навантаження з адміністраторів, кваліфікувати лідів 24/7 у Direct та автоматично реактивувати клієнтів без участі персоналу. Це забезпечує окупність інвестицій вже у перші місяці.</p>
+              <p style="margin-top: 15px;"><strong>Чому це працює:</strong> ШІ не забуває передзвонити, не спить, веде діалог бездоганною польською мовою і бронює слоти в реальному часі.</p>
+            </div>
+            <div class="ai-concept-box" style="border-color: rgba(74, 255, 125, 0.2);">
+              <p style="color: #4aff7d; font-weight: 600; margin-bottom: 4px;">Результат для бізнесу:</p>
+              <p style="font-size: 12px;">+15% до середнього чеку за рахунок автоматичного крос-сейлу при бронюванні, зменшення пропущених дзвінків до 0%, утримання постійної бази клієнтів.</p>
+            </div>
+          </div>
+          <div class="ai-packages-scroll">
+            <div class="ai-pkg-card">
+              <div class="ai-pkg-info">
+                <h4>Insta-Flow AI (Direct & Comments)</h4>
+                <p>Кваліфікація лідів у Direct з коментарів під Reels.</p>
+              </div>
+              <div class="ai-pkg-price">
+                <span class="ai-price-num">5 000 PLN</span>
+                <div class="ai-price-sub">Налаштування під ключ</div>
+              </div>
+            </div>
+
+            <div class="ai-pkg-card">
+              <div class="ai-pkg-info">
+                <h4>LTV-Reactivation Engine</h4>
+                <p>Повернення клієнтів через 35 днів (SMS/WhatsApp + Booksy API).</p>
+              </div>
+              <div class="ai-pkg-price">
+                <span class="ai-price-num">6 000 PLN</span>
+                <div class="ai-price-sub">Налаштування під ключ</div>
+              </div>
+            </div>
+
+            <div class="ai-pkg-card">
+              <div class="ai-pkg-info">
+                <h4>Voice AI Receptionist 24/7</h4>
+                <p>Голосовий робот для дзвінків, інтегрований з Booksy.</p>
+              </div>
+              <div class="ai-pkg-price">
+                <span class="ai-price-num">8 000 PLN</span>
+                <div class="ai-price-sub">Налаштування під ключ</div>
+              </div>
+            </div>
+
+            <div class="ai-pkg-card" style="background: rgba(255, 255, 255, 0.01);">
+              <div class="ai-pkg-info">
+                <h4>Технічний супровід та оновлення</h4>
+                <p>Щомісячне коригування промптів, оновлення акцій та звітність.</p>
+              </div>
+              <div class="ai-pkg-price">
+                <span class="ai-price-num">1 500 PLN</span>
+                <div class="ai-price-sub">на місяць</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9: Outro -->
+    <div class="slide" id="slide-9">
+      <div class="slide-body">
+        <div class="outro-container">
+          <div class="outro-logo">KONGO</div>
+          <h2 class="outro-title">Час запускати систему масштабування</h2>
+          <p class="outro-desc">Ця стратегія — не просто набір ідей. Це чітко розрахований бізнес-механізм для Kongo Gliwice. Наступний крок — затвердження дорожньої карти та старт Фази 1.</p>
+          <a href="https://kongo.booksy.com/" target="_blank" class="outro-cta">Перейти на Booksy клієнта</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Controls -->
+    <div class="controls-container">
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">Назад</button>
+      </div>
+      <div class="slide-dots" id="slide-dots">
+        <!-- Generated via JS -->
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">Далі</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Product Matrix Data
+    const productsData = [
+      {
+        title: "Nail-Естетика (Манікюр)",
+        lm: ["Безкоштовна SPA-маска при першому візиті", "Купон на безкоштовне зняття старого покриття", "Гайд: Догляд за кутикулою вдома", "Тест-квіз: Яка форма нігтів підходить вашим пальцям", "Безкоштовна діагностика типу нігтів при записі"],
+        tw: ["Експрес-манікюр з японським покриттям -50%", "Манікюр + парафінотерапія за суперціною", "Зняття + манікюр + легкий масаж зі знижкою 50%", "Гібридний манікюр у ранкові години зі знижкою 40%", "Арт-дизайн двох нігтів безкоштовно при манікюрі"],
+        cp: "Апаратний/комбінований манікюр з покриттям Premium-гібридом та гарантією 7 днів.",
+        pm: ["Професійна олія Kongo Aftercare на касі", "Колагенова маска під час процедури"],
+        vip: ["Річний абонемент з індивідуальним набором фрез", "Пакет 'Комбо в 4 руки' (манікюр+педикюр) з просекко", "Курс відновлення сильно пошкоджених нігтів (3 місяці)"]
+      },
+      {
+        title: "Smart-Педикюр (Ноги)",
+        lm: ["Чек-лист: Лікування тріщин на п'ятах", "Тест-квіз на схильність до вростання нігтів", "Гайд: Підготовка ніжок до літа", "Відео-гайд: Правильний самомасаж стоп", "Діагностика стопи на наявність натоптишів"],
+        tw: ["Гігієнічний педикюр без лаку за пів ціни", "Локальна обробка тріщин дисками за спецціною", "Педикюр пальчиків без стопи зі знижкою 50%", "Ванночка + масаж стоп за символічну вартість", "Гарячий слот день-у-день зі знижкою 35%"],
+        cp: "Повний апаратний SMART-педикюр з обробкою стоп дисками та покриттям гібридом.",
+        pm: ["Пінка проти сухості ніг для дому", "SPA-парафінотерапія стоп під час педикюру"],
+        vip: ["Річний абонемент 'Silk Feet' кожні 4 тижні", "Преміум педикюр з маскою з екстрактом золота", "Терапевтичний курс лікування стоп під ключ (5 процедур)"]
+      },
+      {
+        title: "Вії та Брови",
+        lm: ["Гайд: Як відростити соболині брови", "Квіз: Підбір ефекту нарощування вій", "Чек-лист: Правила догляду за віями до 6 тижнів", "Відео: Як очищати нарощені вії", "Цифрове моделювання форми брів за фото"],
+        tw: ["Корекція та тонування хною зі знижкою 50%", "Нарощування кутиків вій за пів ціни", "Колагеновий догляд за натуральними віями", "Ламінування брів зі знижкою 40% на вільні слоти", "Архітектура брів + безкоштовні патчі"],
+        cp: "Комплексне нарощування вій (1D-3D) або ламінування брів та вій складами InLei.",
+        pm: ["Сироватка-закріплювач росту брів", "Патчі під очі під час нарощування вій"],
+        vip: ["VIP-абонемент на безлімітну корекцію брів на 6 міс.", "Експрес-погляд за 90 хвилин у 4 руки на кушетці-реклайнері", "Курс повного б’юті-апгрейду обличчя на 3 місяці"]
+      },
+      {
+        title: "Перманентний макіяж",
+        lm: ["Гайд: Як не стати жертвою синіх брів", "Квіз: Яка техніка перманенту підходить вам", "Чек-лист: Підготовка до процедури перманенту", "Відеоконсультація з розбором асиметрії обличчя", "Аналіз старого перманенту за фото"],
+        tw: ["Індивідуальне моделювання ескізу олівцем", "Тестовий імпульс лазера для видалення тату", "SPA-пілінг та зволоження губ за пів ціни", "Знижка 25% на першу зону до нового майстра", "Консультація + алергопроба пігменту"],
+        cp: "Перманент однієї зони (пудрові брови, акварельні губи, міжвійка) мінеральними пігментами.",
+        pm: ["Обов'язкова корекція через 30-45 днів", "Фірмовий загоювальний крем Kongo Aftercare"],
+        vip: ["VIP-пакет 'Make-up Free': перманент 3 зон одночасно", "Річний абонемент 'Permanent Refresh' (оновлення кольору)", "Вихід із темного перманенту під ключ (видалення+нанесення)"]
+      },
+      {
+        title: "Чоловічий зал (Барбер)",
+        lm: ["Гайд: Підбір стрижки під форму голови", "Квіз: Вибір стайлінгу для чоловіка", "Чек-лист: Догляд за жорсткою бородою", "Відео: Як укладати фейд за 90 секунд вранці", "Трихологічна діагностика стану шкіри голови"],
+        tw: ["Окантовка стрижки та бороди за промо-ціною", "Експрес-стрижка машинкою за пів ціни", "Камуфляж сивини бороди за спецціною", "Слот на стрижку день-у-день зі знижкою 30%", "Миття голови + окантовка бороди за символічну суму"],
+        cp: "Чоловіча стрижка (фейд) + моделювання бороди небезпечною бритвою з гарячим рушником.",
+        pm: ["Професійний чоловічий стайлінг Kongo Barber Line", "Чорна маска для очищення обличчя в кріслі"],
+        vip: ["Чоловічий абонемент 'Gentleman Club' на рік з віскі", "Пакет 'Батько + Син Pro' (стрижка у двох барберів)", "Пакет 'Full Reset': стрижка+борода+камуфляж+догляд за шкірою"]
+      }
+    ];
+
+    // Targeted Ads Hypotheses Data
+    const adHypotheses = [
+      // Nails
+      [
+        { angle: "Біль / Страх", title: "Ніготь зламався", text: "Зняття старого покриття іншого салону безкоштовно при першому візиті на гібрид.", details: "Відео дівчини, у якої ламається ніготь перед важливою зустріччю. Показ міцності бази Kongo." },
+        { angle: "Естетика", title: "Ідеальний блік", text: "Апаратний манікюр з бездоганним вирівнюванням пластини.", details: "Макро-зйомка ідеально рівного відблиску світла на свіжому нюдовому покритті." },
+        { angle: "Швидкість", title: "Комбо в 4 руки", text: "Манікюр + педикюр одночасно на реклайнері за 90 хвилин.", details: "Прискорена зйомка роботи двох майстрів Kongo паралельно, клієнтка відпочиває." },
+        { angle: "Вигода", title: "SPA у подарунок", text: "Даруємо SPA-маску для рук при першому записі на манікюр.", details: "Процес нанесення теплого парафіну та легкого масажу пальчиків." },
+        { angle: "Безпека", title: "Сухожар класу B", text: "100% стерилізація інструментів за медичними протоколами.", details: "Майстер у рукавичках відкриває крафт-пакет перед клієнткою, фокус на індикаторі." }
+      ],
+      // Pedicure
+      [
+        { angle: "Біль / Страх", title: "Ховаєш ніжки?", text: "Позбудься сухості та тріщин без болю за допомогою SMART-дисків.", details: "Дівчина взуває кросівки в літню спеку. Перехід на гладкі рожеві стопи після апарату." },
+        { angle: "Естетика", title: "Скляні п'ятки", text: "Ідеальне покриття та обробка стопи, ефект до 5 тижнів.", details: "Ніжки у відкритому взутті збирають компліменти. Макро-кадри гладкості." },
+        { angle: "Швидкість", title: "Гладкість за 40 хв", text: "SMART-педикюр без розпарювання та обрізання лезами.", details: "Динамічний процес очищення стопи диском, пил летить як пудра, швидкий ефект." },
+        { angle: "Вигода", title: "Парафін безкоштовно", text: "Теплий парафін у подарунок при записі на повний педикюр.", details: "Стопи клієнтки покриваються ароматним парафіном і загортаються у м'які носочки." },
+        { angle: "Безпека", title: "Одноразові файли", text: "Нові файли-диски для кожного клієнта, ніяких багаторазових пилок.", details: "Майстер наклеює одноразовий абразив на диск, після процедури викидає у кошик." }
+      ],
+      // Lashes/Brows
+      [
+        { angle: "Біль / Страх", title: "Ранкова туш тече", text: "Звільни 30 хвилин сну завдяки ламінуванню брів та вій.", details: "Дівчина поспішає, бруднить око тушшю, запізнюється. Перехід на ідеальний погляд з Kongo." },
+        { angle: "Естетика", title: "Ефект стрілки", text: "Нарощування кутиків вій для виразного, але природного погляду.", details: "Клієнтка розплющує очі з легким натуральним об'ємом, без ефекту 'щітки'." },
+        { angle: "Швидкість", title: "Спи під час процедури", text: "Робимо вії та брови за 90 хвилин на м'якій кушетці-реклайнері.", details: "Клієнтка спить під пледом, поки лешмейкер та бровіст працюють одночасно." },
+        { angle: "Вигода", title: "Експрес-вії -50%", text: "Нарощування кутиків за пів ціни для першого візиту.", details: "Легкий виразний погляд за 60 хвилин за вигідною ціною." },
+        { angle: "Безпека", title: "Італійські склади", text: "Працюємо на преміум-складах InLei. Ніяких спалених брів.", details: "Показ сертифікатів італійської косметики, нанесення поживних складів." }
+      ],
+      // PMU
+      [
+        { angle: "Біль / Страх", title: "Сині брови в минулому", text: "Працюємо сучасними мінералами, які з часом виходять у нуль.", details: "Майстер показує сертифіковані пігменти США/ЄС, які не змінюють колір на синій чи червоний." },
+        { angle: "Естетика", title: "Соковиті губи 24/7", text: "Акварельна техніка повертає симетрію та контур блідим губам.", details: "ДО/ПІСЛЯ: бліді губи перетворюються на ніжно-рожеві з м'яким природним контуром." },
+        { angle: "Швидкість", title: "Забудь про олівці", text: "Перманентний макіяж Kongo економить 150 годин твого часу на рік.", details: "Дівчина прокидається від будильника вже готовою, без потреби фарбуватися." },
+        { angle: "Вигода", title: "Примірка форми", text: "Безкоштовне промальовування ескізу змиваним пігментом перед процедурою.", details: "Майстер малює форму олівцем, обговорюючи деталі з клієнткою біля дзеркала." },
+        { angle: "Безпека", title: "Свіжі голки", text: "Герметичні одноразові картриджі відкриваються при вас.", details: "Майстер у рукавичках відкриває новий блістер з голкою перед обличчям клієнтки." }
+      ],
+      // Barber
+      [
+        { angle: "Біль / Страх", title: "Кривий фейд?", text: "Стрижемо з урахуванням анатомії голови. Чіткі лінії скронь.", details: "Чоловік ховає невдалу стрижку під кепкою. Зміна на бездоганний фейд Kongo." },
+        { angle: "Естетика", title: "Борода без колкості", text: "Моделювання бороди небезпечною бритвою з доглядом олією.", details: "Барбер робить окантовку бритви, наносить олію, волосся бороди блищить." },
+        { angle: "Швидкість", title: "Релакс 45 хвилин", text: "Не просто стрижка, а чоловічий ритуал з кавою чи віскі.", details: "Чоловік відпочиває у шкіряному кріслі з гарячим рушником на обличчі." },
+        { angle: "Вигода", title: "Стрижка + Борода -20%", text: "Оціни якість нашого барбера за зниженою промо-ціною.", details: "Повний процес комплексної стрижки та укладання преміум-стайлінгом." },
+        { angle: "Безпека", title: "Нові леза бритви", text: "Використовуємо тільки одноразові змінні леза для шаветок.", details: "Барбер дістає нове лезо з пачки та вставляє його в бритву перед голінням шиї." }
+      ]
+    ];
+
+    // Calendar 30 Days Data
+    const calendarData = [
+      { day: 1, vertical: "💅 Nails", format: "Reels (Reach)", tag: "nailhumor", topic: "Вірусний гумор: клієнтка просить натуральні нігті", scheme: "Камера на майстра з жахом. Зміна кадру на клієнтку з 20 см тіпсами на пальцях.", script: "«Коли просила зробити просто охайний нюд 😅 Дівчата, яка ваша максимальна довжина?»" },
+      { day: 2, vertical: "💈 Barber", format: "Stories", tag: "barberlife", topic: "Чому фейд заростає за 2 тижні", scheme: "Макро-фото скроні, пояснення швидкості росту волосся на боках.", script: "«Волосся на боках росте найшвидше. Хочеш охайний вигляд — запишись на корекцію.»" },
+      { day: 3, vertical: "👄 Permanent", format: "Post", tag: "makijazpermanentny", topic: "Щоденник загоєння пудрових брів", scheme: "Карусель фотографій з процесом відшарування кірочок до ідеального залишку.", script: "«Перші 3 дні: темно! 5-й день: лущення! 10-й день: ідеальний ніжний колір. Без паніки!»" },
+      { day: 4, vertical: "👁️ Lash/Brow", format: "Reels (Selling)", tag: "lashhumor", topic: "Комбо-послуга в 4 руки live", scheme: "Таймлапс роботи лешмейкера та манікюрниці паралельно, клієнтка п'є каву.", script: "«Збережи вихідні. Робимо нігті та вії одночасно за 90 хвилин без доплат за швидкість.»" },
+      { day: 5, vertical: "👣 Pedicure", format: "Reels (Reach)", tag: "pedicuresmart", topic: "ASMR обробка п'ят SMART-диском", scheme: "Макро-відео роботи диска. Тільки звук апарату, без музики. Летюча пудра сухої шкіри.", script: "«Найбільш заспокійливе б’юті-відео 🫠 Повертаємо легкість ніжкам. Пиши STOPY для вікон.»" },
+      { day: 6, vertical: "💅 Nails", format: "Stories", tag: "nailtechlife", topic: "Навіщо потрібна 7-денна гарантія", scheme: "Скрін відгуку про випадково зламаний ніготь. Відео майстра про безкоштовний ремонт.", script: "«Покриття тріснуло чи зламалося протягом 7 днів? Переробимо без питань і безкоштовно!»" },
+      { day: 7, vertical: "💈 Barber", format: "Reels (Selling)", tag: "barberhumor", topic: "Трансформація бороди До/Після", scheme: "Чоловік із зарослою бородою. Гарячий компрес, тример. Перехід: стильний контур бороди.", script: "«Борода — це характер. Не запускай свій стиль. Оформлення бороди Kongo Gliwice.»" },
+      { day: 8, vertical: "👄 Permanent", format: "Stories", tag: "makijazpermanentny", topic: "Примірка форми брів перед перманентом", scheme: "Відео промальовування симетричного ескізу олівцем на обличчі.", script: "«Боїшся помилитися з формою? Приходь на безкоштовне моделювання ескізу перед сеансом.»" },
+      { day: 9, vertical: "👁️ Lash/Brow", format: "Reels (Reach)", tag: "lashhumor", topic: "Клієнтка спить під час нарощування", scheme: "Майстер працює пінцетом, чути кумедне хропіння. Камера показує клієнтку, що спить.", script: "«Коли кушетки Kongo настільки м'які, що процедура перетворилася на міцний б’юті-сон 💤»" },
+      { day: 10, vertical: "👣 Pedicure", format: "Post", tag: "smartpedicure", topic: "Чому тертки для стоп руйнують шкіру", scheme: "Фото пошкодженої шкіри від терток. Зміна на SMART-диски, які шліфують лусочки стопи.", script: "«Залізні тертки змушують шкіру наростати швидше. Ми шліфуємо апаратно на молекулах олії.»" },
+      { day: 11, vertical: "💅 Nails", format: "Stories", tag: "nailtechlife", topic: "Стерилізація інструментів за лаштунками", scheme: "Три слайди: УЗ-ванна з дезрозчином, промивання, сухожар класу B.", script: "«Твоя безпека: показуємо всі етапи медичної стерилізації інструментів Kongo.»" },
+      { day: 12, vertical: "💈 Barber", format: "Reels (Selling)", tag: "barberlife", topic: "Чоловіча передплата Kongo Gentleman", scheme: "Барбер показує клубну карту. Кадри стрижки, укладання та віскі в стакані.", script: "«Передплата на стиль: фіксована сума на місяць — 2 стрижки та догляд без черги. Пиши KLUB.»" },
+      { day: 13, vertical: "👄 Permanent", format: "Reels (Reach)", tag: "makijazpermanentny", topic: "Перехід: прокинулась уже готовою", scheme: "Дівчина без макіяжу прокидається, закриває камеру рукою. Зміна: вона сяє з готовим перманентом.", script: "«Прокидатися вже нафарбованою — це перманент від Kongo. Звільни 30 хвилин для ранкової кави.»" },
+      { day: 14, vertical: "👁️ Lash/Brow", format: "Stories", tag: "browlife", topic: "Як доглядати за віями вдома", scheme: "Майстер показує щіточку. Текст з правилами: не терти очі, не фарбувати тушшю поверх.", script: "«Дотримуйся 3 правил, і твої вії Kongo носитимуться без проблем до 6 тижнів!»" },
+      { day: 15, vertical: "👣 Pedicure", format: "Reels (Selling)", tag: "smartpedicure", topic: "Результат педикюру на сухій стопі", scheme: "Кадри тріщин ДО. Процес обробки. Блискуча гладка п'ятка ПІСЛЯ нанесення олії.", script: "«SMART-педикюр з усуненням тріщин. Гладкість, яка тримається тижнями. Запис у профілі.»" },
+      { day: 16, vertical: "💅 Nails", format: "Stories", tag: "nailtechlife", topic: "Останні вільні слоти на вихідні", scheme: "Календар Booksy, де майже все забито, виділено 2 останні слоти зеленим.", script: "«Встигни оновити нігті перед вікендом: залишилося лише 2 слоти. Стікер-лінк на Booksy.»" },
+      { day: 17, vertical: "💈 Barber", format: "Reels (Reach)", tag: "barberhumor", topic: "Клієнт шукає помилку у фейді", scheme: "Клієнт бере дзеркало і через велике збільшувальне скло прискіпливо вивчає лінію скронь.", script: "«Коли твій перфекціонізм повністю збігається з якістю нашого барбера ✂️😎»" },
+      { day: 18, vertical: "👄 Permanent", format: "Stories", tag: "makijazpermanentny", topic: "Чи боляче робити перманент брів/губ", scheme: "Фото клієнтки, яка посміхається під час процедури. Пояснення про анестезію.", script: "«Ніякого болю. Використовуємо вторинну анестезію. Більшість клієнток просто сплять.»" },
+      { day: 19, vertical: "👁️ Lash/Brow", format: "Post", tag: "browlife", topic: "Чому ми працюємо на італійських складах", scheme: "Карусель фото упаковок InLei та сертифікатів. Показ густих брів після ламінування.", script: "«Дешеві склади палять волоски. Ми використовуємо InLei — товщина волосків +24% за 3 сеанси.»" },
+      { day: 20, vertical: "👣 Pedicure", format: "Stories", tag: "pedicuresmart", topic: "Парафінотерапія стоп безкоштовно", scheme: "Відео нанесення теплого парафіну на ніжки. Текст з акцією обмеженого часу.", script: "«Запишись на повний SMART-педикюр до кінця тижня й отримай парафінотерапію в подарунок!»" },
+      { day: 21, vertical: "💅 Nails", format: "Reels (Reach)", tag: "nailtechlife", topic: "Вічна драма: вибір кольору лаку", scheme: "Клієнтка тримається за голову біля палітри з 200 кольорів. Майстер постарів у кадрі.", script: "«Коли перебрала 200 відтінків, але все одно обрала класичний червоний 🤪 Знайомо?»" },
+      { day: 22, vertical: "💈 Barber", format: "Stories", tag: "barberlife", topic: "Як вибрати стрижку під форму голови", scheme: "Графіка з овалами обличчя та відповідними чоловічими фейдами/стрижками.", script: "«Наші барбери аналізують анатомію черепа перед роботою. Стрижка триматиме форму довше.»" },
+      { day: 23, vertical: "👄 Permanent", format: "Reels (Selling)", tag: "makijazpermanentny", topic: "Відгук клієнтки через 6 місяців", scheme: "Дівчина показує брови без косметики при природному світлі через пів року.", script: "«Перманент Kongo через 6 місяців. Природні мінеральні пігменти не синіють. Записуйся.»" },
+      { day: 24, vertical: "👁️ Lash/Brow", format: "Stories", tag: "lashhumor", topic: "Знижка 50% на перші експрес-вії", scheme: "Легкі вії-кутики на очах моделі. Стікер з промо-ціною для нових гостей.", script: "«Експрес-нарощування за 60 хвилин за пів ціни. Спробуй якість Kongo Gliwice.»" },
+      { day: 25, vertical: "👣 Pedicure", format: "Reels (Reach)", tag: "smartpedicure", topic: "Візуальний кайф: полірування олією", scheme: "Шовкова стрічка зісковзує зі стопи після молекулярного полірування SMART-диском.", script: "«Скляні п'ятки — це SMART-педикюр з молекулярною олією. Запис відкритий у Bio.»" },
+      { day: 26, vertical: "💅 Nails", format: "Post", tag: "nailtechlife", topic: "Японський манікюр проти гель-лаку", scheme: "Фото нігтів з лікувальним глянцевим японським покриттям пастою з перловою пилкою.", script: "«Нігті ламаються? Японський манікюр запечатує воском та мінералами. Вони ростуть шалено.»" },
+      { day: 27, vertical: "💈 Barber", format: "Stories", tag: "barberlife", topic: "День батька та сина в барбер-зоні", scheme: "Фото задоволених батька й сина з однаковими укладками в кріслах барберів.", script: "«Запишись до барбера сам і отримай знижку 30% на дитячу стрижку. Чоловічий вихідний.»" },
+      { day: 28, vertical: "👄 Permanent", format: "Reels (Selling)", tag: "makijazpermanentny", topic: "Приходь на безкоштовну консультацію", scheme: "Майстер показує кабінет, палітру кольорів та малює форму брів на папері/клієнті.", script: "«Сумніваєшся? Запишись на безкоштовну консультацію. Жодного ризику. Слот у профілі.»" },
+      { day: 29, vertical: "👁️ Lash/Brow", format: "Reels (Reach)", tag: "browlife", topic: "Терміновий запис: колишній виклав фото", scheme: "Переписка на екрані про термінові брови, бровіст Kongo надягає маску як супергерой.", script: "«Для критичних б’юті-ситуацій у Kongo завжди знайдеться вільне крісло 💅😂 Запис у Bio.»" },
+      { day: 30, vertical: "💅 Nails", format: "Post (Selling)", tag: "nailtechlife", topic: "Презентація б’юті-абонементу", scheme: "Фото клубної карти Kongo Club. Перелік послуг, що входять, та ціна зі знижкою.", script: "«Фіксована передплата: 2 манікюри, 1 брови та гарантований пріоритетний час. Пиши KLUB.»" }
+    ];
+
+    let currentSlide = 1;
+    const totalSlides = 9;
+
+    // Slide navigation
+    function changeSlide(direction) {
+      const nextSlide = currentSlide + direction;
+      if (nextSlide >= 1 && nextSlide <= totalSlides) {
+        document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+        document.getElementById(`slide-${nextSlide}`).classList.add('active');
+        currentSlide = nextSlide;
+        updateControls();
+      }
+    }
+
+    function goToSlide(slideNum) {
+      if (slideNum >= 1 && slideNum <= totalSlides) {
+        document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+        document.getElementById(`slide-${slideNum}`).classList.add('active');
+        currentSlide = slideNum;
+        updateControls();
+      }
+    }
+
+    function updateControls() {
+      // Update buttons
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      if (prevBtn) prevBtn.disabled = currentSlide === 1;
+      if (nextBtn) nextBtn.disabled = currentSlide === totalSlides;
+      
+      // Update dots
+      const dotsContainer = document.getElementById('slide-dots');
+      if (dotsContainer) {
+        dotsContainer.innerHTML = '';
+        for (let i = 1; i <= totalSlides; i++) {
+          const dot = document.createElement('div');
+          dot.className = `dot ${i === currentSlide ? 'active' : ''}`;
+          dot.onclick = () => goToSlide(i);
+          dotsContainer.appendChild(dot);
+        }
+      }
+    }
+
+    // Swipe support for mobile devices
+    let touchstartX = 0;
+    let touchendX = 0;
+    
+    function handleGesture() {
+      if (touchendX < touchstartX - 60) {
+        changeSlide(1); // Swipe left -> Next
+      }
+      if (touchendX > touchstartX + 60) {
+        changeSlide(-1); // Swipe right -> Prev
+      }
+    }
+    
+    document.addEventListener('touchstart', e => {
+      touchstartX = e.changedTouches[0].screenX;
+    }, {passive: true});
+    
+    document.addEventListener('touchend', e => {
+      touchendX = e.changedTouches[0].screenX;
+      handleGesture();
+    }, {passive: true});
+
+    // Switch Product Tab (Slide 2)
+    function switchProduct(index) {
+      const tabBtns = document.getElementById('prod-tabs').getElementsByClassName('tab-btn');
+      for (let i = 0; i < tabBtns.length; i++) {
+        tabBtns[i].classList.remove('active');
+      }
+      tabBtns[index].classList.add('active');
+
+      const data = productsData[index];
+      const grid = document.getElementById('prod-grid');
+      
+      grid.innerHTML = `
+        <div class="feature-card" style="grid-column: span 3; border-color: var(--accent-gold); background: rgba(212, 175, 55, 0.02);">
+          <span class="slide-badge">Основний Продукт (Core Product)</span>
+          <h3 style="font-size: 22px;">${data.title}</h3>
+          <p style="font-size: 15px; margin-top: 5px;">${data.cp}</p>
+        </div>
+        <div class="feature-card">
+          <h3>Lead Magnets (Зачіпки)</h3>
+          <ul class="card-list">
+            ${data.lm.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Tripwires (Прогріви)</h3>
+          <ul class="card-list">
+            ${data.tw.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Максимізатори та VIP</h3>
+          <p style="font-size: 12px; margin-bottom: 5px; color: var(--accent-gold);"><strong>Profit Maximizers:</strong></p>
+          <ul class="card-list" style="margin-top: 0; margin-bottom: 12px;">
+            ${data.pm.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+          <p style="font-size: 12px; margin-bottom: 5px; color: var(--accent-gold);"><strong>VIP-офери:</strong></p>
+          <ul class="card-list" style="margin-top: 0;">
+            ${data.vip.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    // Switch Ad Hypotheses Tab (Slide 5)
+    function switchAdVertical(index) {
+      const tabBtns = document.getElementById('ad-tabs').getElementsByClassName('tab-btn');
+      for (let i = 0; i < tabBtns.length; i++) {
+        tabBtns[i].classList.remove('active');
+      }
+      tabBtns[index].classList.add('active');
+
+      const data = adHypotheses[index];
+      const grid = document.getElementById('hyp-grid');
+      grid.innerHTML = '';
+
+      data.forEach((hyp, idx) => {
+        let angleClass = "angle-trust";
+        if (idx === 0) angleClass = "angle-pain";
+        if (idx === 1) angleClass = "angle-aesthetic";
+        if (idx === 2) angleClass = "angle-speed";
+        if (idx === 3) angleClass = "angle-offer";
+
+        const card = document.createElement('div');
+        card.className = 'hyp-card';
+        card.innerHTML = `
+          <span class="hyp-angle ${angleClass}">${hyp.angle}</span>
+          <h4>${hyp.title}</h4>
+          <p><strong>Офер:</strong> ${hyp.text}</p>
+          <div class="hyp-meta"><strong>Візуал:</strong> ${hyp.details}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Generate 30-Day Calendar (Slide 6)
+    function initCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+      
+      calendarData.forEach(dayInfo => {
+        const cell = document.createElement('div');
+        cell.className = 'cal-cell';
+        cell.id = `cal-day-${dayInfo.day}`;
+        cell.onclick = () => selectCalendarDay(dayInfo.day);
+        
+        cell.innerHTML = `
+          <span class="cal-cell-num">D${dayInfo.day}</span>
+          <span class="cal-cell-label">${dayInfo.vertical}</span>
+        `;
+        grid.appendChild(cell);
+      });
+
+      // Select first day by default
+      selectCalendarDay(1);
+    }
+
+    function selectCalendarDay(dayNum) {
+      // Remove active class from cells
+      const cells = document.getElementsByClassName('cal-cell');
+      for (let i = 0; i < cells.length; i++) {
+        cells[i].classList.remove('active-cell');
+      }
+      
+      // Add active to current
+      document.getElementById(`cal-day-${dayNum}`).classList.add('active-cell');
+      
+      // Update sidebar
+      const dayData = calendarData.find(d => d.day === dayNum);
+      const sidebar = document.getElementById('calendar-sidebar');
+      
+      sidebar.innerHTML = `
+        <div class="calendar-details-header">
+          <div class="cal-day-num">День ${dayData.day}</div>
+          <span class="cal-badge">${dayData.vertical} | ${dayData.format}</span>
+          <div class="cal-topic">${dayData.topic}</div>
+        </div>
+        
+        <div>
+          <div class="cal-section-title">Схема зйомки відео (Сценарій)</div>
+          <div class="cal-section-content">${dayData.scheme}</div>
+        </div>
+        
+        <div>
+          <div class="cal-section-title">Копірайт / Живі тригери</div>
+          <div class="cal-section-content" style="font-family: monospace; white-space: pre-wrap;">${dayData.script}</div>
+        </div>
+        
+        <a href="https://www.instagram.com/explore/tags/${dayData.tag}/" target="_blank" class="cal-link-btn">Дивитись тренди #${dayData.tag}</a>
+      `;
+    }
+
+    // Initialize all components
+    window.onload = function() {
+      updateControls();
+      switchProduct(0);
+      switchAdVertical(0);
+      initCalendar();
+    };
+  </script>
+</body>
+</html>
